@@ -1,0 +1,11 @@
+{
+  "name": "footnote-rag",
+  "version": "1.0.0",
+  "description": "Ask questions across your own documents. Every sentence of the answer links to the line it came from. Runs in the browser.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test"
+  }
+}

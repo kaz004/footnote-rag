@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footnote: ask your documents</title>
+<meta name="description" content="Ask questions across your own PDFs, Word files and notes. Every sentence of the answer links to the line it came from. Nothing is uploaded.">
+<meta name="theme-color" content="#ffe04a">
+<meta property="og:title" content="Footnote: ask your documents">
+<meta property="og:description" content="Answers from your own files, with every sentence linked to its source. Runs in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question box</a>
+<div class="app">
+  <aside id="shelf" aria-label="Documents">
+    <header class="brand">
+      <h1><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#ffe04a"/><path d="M7 9h12M7 15h9M7 23h18" stroke="#17181c" stroke-width="2.6" stroke-linecap="round"/><circle cx="23.5" cy="10" r="3" fill="#17181c"/></svg>Footnote</h1>
+      <button id="shelf-close" class="quiet only-drawer" type="button">Close</button>
+    </header>
+    <div class="shelf-head"><h2>Documents</h2><span id="doc-count"></span></div>
+    <ul id="docs"></ul>
+    <div class="add">
+      <input id="file" type="file" multiple accept=".pdf,.docx,.txt,.md,.markdown,.csv,.log" class="sr">
+      <label for="file" class="button">Add files</label>
+      <button id="paste" class="button second" type="button">Paste text</button>
+      <p>PDF, Word, Markdown or text. You can also drop files anywhere on this page.</p>
+    </div>
+    <div class="shelf-foot">
+      <p id="model-state" role="status"></p>
+      <button id="open-test" class="link" type="button">Test the search</button>
+      <a class="link" id="repo" href="https://github.com/kaz004/footnote-rag">Source code</a>
+      <p class="fine">Your files stay in this browser. Nothing is uploaded.</p>
+    </div>
+  </aside>
+
+  <main>
+    <section class="ask">
+      <div class="ask-top">
+        <button id="shelf-open" class="quiet only-narrow" type="button">Documents <b id="doc-count-2"></b></button>
+        <label for="question">Ask your documents</label>
+      </div>
+      <form id="form">
+        <textarea id="question" rows="1" maxlength="400" placeholder="How much notice do I have to give?" enterkeyhint="send" autocomplete="off"></textarea>
+        <button id="go" type="submit" aria-label="Ask"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h13M12 5.5 18.5 12 12 18.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </form>
+      <div id="ideas" aria-label="Example questions"></div>
+    </section>
+    <section id="thread" aria-label="Answers" aria-live="polite"></section>
+  </main>
+
+  <section id="source" aria-label="Source document">
+    <header><div><h2 id="source-name"></h2><p id="source-meta"></p></div><button id="source-close" class="quiet only-phone" type="button">Back</button></header>
+    <article id="page" tabindex="-1"></article>
+  </section>
+</div>
+<div id="scrim"></div>
+<div id="drop" aria-hidden="true"><p>Drop to add these files</p></div>
+<div id="toast" role="status"></div>
+
+<dialog id="paste-dialog" aria-labelledby="paste-title">
+  <form method="dialog" id="paste-form">
+    <h2 id="paste-title">Paste text</h2>
+    <label for="paste-name">Name</label>
+    <input id="paste-name" maxlength="80" autocomplete="off" placeholder="Lecture notes, week 3">
+    <label for="paste-text">Text</label>
+    <textarea id="paste-text" rows="10"></textarea>
+    <p class="error" id="paste-error" role="alert"></p>
+    <div class="row"><button class="button" type="submit">Add text</button><button class="button second" type="button" data-close>Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="test-dialog" aria-labelledby="test-title">
+  <h2 id="test-title">Test the search</h2>
+  <p>This runs 44 questions against the three sample documents: 32 with a known answer and 12 that the documents cannot answer. The results are measured in your browser, now.</p>
+  <div id="test-out"></div>
+  <div class="row"><button class="button" id="test-run" type="button">Run the test</button><button class="button second" type="button" data-close>Close</button></div>
+</dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
